@@ -1,6 +1,6 @@
 # Modelo de dados proposto
 
-Status: modelo lógico; nenhuma migração executada. IDs UUID e timestamps UTC (created_at, updated_at); relações exigem propriedade consistente. Binários não ficam no PostgreSQL.
+Status: modelo lógico alvo. A Fase 1 implementou somente app.photographer_profiles, app.user_settings e app.audit_logs, com migração Supabase testada localmente; demais entidades continuam futuras. IDs UUID e timestamps UTC; relações exigem propriedade consistente. Binários não ficam no PostgreSQL.
 
 ## Entidade-relacionamento
 

@@ -1,6 +1,6 @@
 # Instalação, execução e distribuição — plano
 
-**Ainda não há executáveis ou manifestos no repositório.** Não executar comandos de build referenciando arquivos inexistentes. Este guia registra o procedimento que a fase 1 deverá tornar reproduzível e validar.
+**Atualização Fase 1:** backend, Flutter, migração e bootstrap do worker foram criados. O procedimento executável atual está em [PHASE_1.md](PHASE_1.md). As seções abaixo preservam o plano de implantação/distribuição e devem ser lidas conforme os marcos futuros indicados; produção e instaladores ainda não foram autorizados.
 
 ## Pré-requisitos
 

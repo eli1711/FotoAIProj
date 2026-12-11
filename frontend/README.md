@@ -1,17 +1,7 @@
-# photoai_studio
+# PhotoAI Studio — cliente Flutter
 
-A new Flutter project.
+Fase 1: conta, sessão segura, perfil e preferências. Não há editor ou biblioteca de imagens nesta fase.
 
-## Getting Started
+SDK fixado em .fvmrc; dependências diretas exatas em pubspec.yaml e transitivas em pubspec.lock. Para configurar Supabase/API, executar o cliente e validar builds/testes, consulte o [guia da Fase 1](../docs/PHASE_1.md) e o [relatório](../docs/PHASE_1_REPORT.md).
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Rotas e tema em lib/app.dart; configuração, HTTP e cofre em lib/core; Auth e conta em lib/features. test contém widgets e smoke de repositório contra o stack local; integration_test valida o cofre nativo. Implementação real usa Supabase Auth; fakes existem somente nos testes de unidade/widget.

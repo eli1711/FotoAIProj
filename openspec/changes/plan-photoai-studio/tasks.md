@@ -1,18 +1,18 @@
 # Tasks
 
-Plano de implementação futuro, **não autorizado nesta entrega**. Todos os itens permanecem pendentes. Antes de cada grupo de fase, obter aprovação expressa e criar a mudança incremental indicada em docs/ROADMAP.md com deltas daquele incremento. Não aplicar esta lista inteira em uma única execução. Diagnóstico, specs e design da fase 0 estão nos artefatos; não são prova de implementação.
+Baseline de implementação: a Fase 1 foi autorizada expressamente em 10/12/2026 e é executada nas mudanças establish-java-flutter-foundation e secure-supabase-identity. Marcar somente os itens com evidência registrada; fases 2–9 permanecem sem autorização. Antes de cada fase, obter aprovação e criar os incrementos indicados em docs/ROADMAP.md. Não aplicar esta lista inteira em uma única execução.
 
 ## 1. Fase 1 — fundação e identidade
 
-- [ ] 1.1 Criar mudança establish-java-flutter-foundation após aprovação F0; verificar proposal/design/specs/tasks e aceite do escopo.
-- [ ] 1.2 Fixar JDK 21, Spring Boot com suporte vigente/JUnit 5, Maven Wrapper e dependências; verificar build mínimo, árvore de dependências e licenças registradas.
-- [ ] 1.3 Criar módulos backend/image-engine/local-worker e fronteiras de camadas; verificar compilação e testes de arquitetura sem ciclos.
+- [x] 1.1 Criar mudança establish-java-flutter-foundation após aprovação F0; verificar proposal/design/specs/tasks e aceite do escopo.
+- [x] 1.2 Fixar JDK 21, Spring Boot com suporte vigente/JUnit 5, Maven Wrapper e dependências; verificar build mínimo, árvore de dependências e licenças registradas.
+- [x] 1.3 Criar módulos backend/image-engine/local-worker e fronteiras de camadas; verificar compilação e testes de arquitetura sem ciclos.
 - [ ] 1.4 Criar base Flutter/Material 3 com Riverpod, Dio e GoRouter; verificar análise estática, teste de navegação e builds iniciais Windows/macOS em hosts próprios.
-- [ ] 1.5 Criar .gitignore, .env.example fictício e configuração por ambiente; verificar ausência de segredos e guia DEPLOYMENT reproduzível.
-- [ ] 1.6 Criar mudança secure-supabase-identity e migrações/seed locais via CLI única; verificar replay limpo em banco isolado e Hibernate validate, sem auto-DDL.
-- [ ] 1.7 Integrar fluxos Auth, armazenamento seguro e perfil RF-AUTH-001/004; verificar cadastro/login/refresh/logout/recuperação e documentar callbacks.
-- [ ] 1.8 Integrar JWT/JWKS e papel JDBC restrito RF-AUTH-002/003; verificar exp/iss/aud/assinatura, contexto transacional sem vazamento no pool e acessos A/B.
-- [ ] 1.9 Documentar API inicial, CI, testes e limitações F1; verificar comandos registrados e apresentar evidências para aprovação F2.
+- [x] 1.5 Criar .gitignore, .env.example fictício e configuração por ambiente; verificar ausência de segredos e guia DEPLOYMENT reproduzível.
+- [x] 1.6 Criar mudança secure-supabase-identity e migrações/seed locais via CLI única; verificar replay limpo em banco isolado e Hibernate validate, sem auto-DDL.
+- [x] 1.7 Integrar fluxos Auth, armazenamento seguro e perfil RF-AUTH-001/004; verificar cadastro/login/refresh/logout/recuperação e documentar callbacks.
+- [x] 1.8 Integrar JWT/JWKS e papel JDBC restrito RF-AUTH-002/003; verificar exp/iss/aud/assinatura, contexto transacional sem vazamento no pool e acessos A/B.
+- [x] 1.9 Documentar API inicial, CI, testes e limitações F1; verificar comandos registrados e apresentar evidências para aprovação F2.
 
 ## 2. Fase 2 — projetos e catálogo
 

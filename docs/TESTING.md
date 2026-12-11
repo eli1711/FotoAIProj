@@ -1,6 +1,6 @@
 # Estratégia de testes e aceitação
 
-Status: testes de produto pendentes. Na fase 0 só cabe validar artefatos, links e rastreabilidade; não há código ou corpus para executar JUnit/Flutter/benchmarks.
+Status: estratégia geral das fases 0–9. A Fase 1 possui testes Java/ArchUnit/PostgreSQL, widgets Flutter e smoke local real de Auth/API; comandos e limites em [PHASE_1.md](PHASE_1.md). Testes de processamento de imagens e benchmarks continuam pendentes das fases correspondentes.
 
 ## Camadas
 

@@ -1,0 +1,21 @@
+{
+  "executedAt": "2026-12-11T00:08:13.196Z",
+  "result": "passed",
+  "services": "local Supabase Auth + PostgreSQL + Spring API + Dart repository",
+  "checks": [
+    "signup",
+    "email OTP",
+    "login",
+    "refresh",
+    "profiles A/B",
+    "settings A/B",
+    "closed DTO",
+    "password recovery",
+    "new password",
+    "logout",
+    "refresh revocation",
+    "project lifecycle",
+    "project isolation",
+    "project revision"
+  ]
+}

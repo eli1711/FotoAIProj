@@ -1,6 +1,19 @@
 # Contrato REST planejado
 
-Status: contrato de fase 0, sem endpoints implementados. Prefixo /api/v1. JSON UTF-8, UUIDs, timestamps ISO-8601 UTC. Bearer JWT validado em toda chamada de domínio. “Próprio” abaixo significa verificar proprietário tanto do recurso principal quanto das referências, inclusive em jobs e eventos.
+Status: contrato alvo das fases 1–9. A Fase 1 implementou somente os recursos listados a seguir; a tabela geral posterior continua como roadmap. Prefixo /api/v1, JSON UTF-8, UUIDs e timestamps ISO-8601 UTC. Bearer JWT em toda chamada de domínio. “Próprio” significa autorização por titular em todos os recursos e referências.
+
+## Implementado e testado na Fase 1
+
+| Método e caminho | Entrada / saída | Resultado |
+|---|---|---|
+| GET /actuator/health | sem token; saúde sem detalhes | 200 se saudável |
+| GET /api/v1/photographers/me | id do titular do JWT; cria perfil vazio idempotente no primeiro acesso | 200 com id, displayName, businessName, createdAt, updatedAt |
+| PATCH /api/v1/photographers/me | displayName obrigatório até 160 caracteres; businessName obrigatório, vazio permitido, até 160 | 200 com perfil próprio |
+| GET /api/v1/settings | preferências da conta ou padrão DARK/ECONOMICAL | 200 com theme, performanceProfile |
+| PATCH /api/v1/settings | theme: DARK/LIGHT/SYSTEM; performanceProfile: ECONOMICAL/BALANCED/HIGH_QUALITY | 200 com preferências salvas |
+| GET /v3/api-docs | somente quando API_DOCS_ENABLED=true; exige Bearer | 200 OpenAPI com esquema bearerAuth |
+
+Campos desconhecidos são rejeitados (400), token inválido/ausente recebe 401, recurso/rota alheio inexistente não é exposto (404), corpo com Content-Length excessivo recebe 413 e rate limit recebe 429. Não há endpoint de perfil por UUID arbitrário. Cadastro/login/refresh/recuperação/logout são executados pelo Supabase Auth via SDK, sem armazenamento de senhas no backend. Ver [guia e limites](PHASE_1.md) e [evidências](PHASE_1_REPORT.md).
 
 ## DTOs comuns
 

@@ -1,6 +1,6 @@
 # Arquitetura proposta
 
-Status: planejamento da fase 0; decisões candidatas à aprovação. Requisitos normativos estão nos deltas de openspec/changes/plan-photoai-studio/specs.
+Status: baseline arquitetural aprovada para iniciar a Fase 1. Fundação Maven/Flutter e identidade implementadas nas mudanças establish-java-flutter-foundation e secure-supabase-identity; operação atual em PHASE_1.md. Requisitos das fases futuras continuam nos deltas de plan-photoai-studio.
 
 ## Componentes e limites de confiança
 

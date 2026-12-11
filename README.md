@@ -2,7 +2,11 @@
 
 Plataforma planejada de edição fotográfica não destrutiva, processamento em lotes e exportação local, com IA opcional e controle do fotógrafo. Nome provisório configurável.
 
-**Estado atual: Fase 0 — planejamento. Não há backend, aplicativo, worker, migrações ou modelos executáveis. Fase 1 depende de autorização expressa.**
+**Estado atual: Fase 1 autorizada e implementada em validação.** Backend Java, cliente Flutter de conta/perfil, migração privada Supabase e bootstrap do worker estão disponíveis. Processamento fotográfico e Fase 2 ainda não foram iniciados.
+
+## Executar a Fase 1
+
+Consulte [instruções e testes locais](docs/PHASE_1.md), [dependências fixadas](docs/DEPENDENCIES.md) e [resultados e pendências da Fase 1](docs/PHASE_1_REPORT.md). O smoke local exercita Supabase Auth/PostgreSQL, API Spring e repositório Dart reais, sem serviço remoto ou imagens.
 
 ## Revisão do planejamento
 
@@ -29,5 +33,5 @@ npm.cmd exec --yes --package=@fission-ai/openspec@2.3.0 -- openspec status --cha
 npm.cmd exec --yes --package=@fission-ai/openspec@2.3.0 -- openspec validate plan-photoai-studio --strict
 ```
 
-O primeiro uso pode baixar a CLI. Esses comandos validam o planejamento; não testam o produto. Não há comando de aplicação/build do sistema disponível nesta fase. As especificações futuras permanecem propostas e não foram arquivadas como funcionalidades entregues.
+O primeiro uso pode baixar a CLI. Esses comandos validam o planejamento; testes de produto da Fase 1 estão descritos no guia próprio. Mudanças de implementação: establish-java-flutter-foundation e secure-supabase-identity. As especificações futuras permanecem propostas e não foram arquivadas como funcionalidades entregues.
 

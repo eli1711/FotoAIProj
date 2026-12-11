@@ -1,5 +1,7 @@
 # Diagnóstico — 10/12/2026
 
+Este arquivo registra o estado inicial da Fase 0. Ferramentas instaladas e resultados posteriores da Fase 1 estão no [relatório correspondente](PHASE_1_REPORT.md).
+
 ## Inventário completo do projeto no início
 
 - .git/: metadados Git; branch main sem commits. Não há histórico de implementação.

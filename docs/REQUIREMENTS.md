@@ -40,5 +40,5 @@ Requisitos com listas de controles relacionados agrupam comportamento do mesmo p
 
 ## Estado de validação
 
-Planejamento estrutural será verificado pela CLI OpenSpec e por consistência de links/IDs/capacidades. Todos os requisitos de produto continuam **não implementados / não validados funcionalmente**. Evidências de código e testes serão adicionadas somente nas fases autorizadas.
+Planejamento estrutural será verificado pela CLI OpenSpec e por consistência de links/IDs/capacidades. Os requisitos da Fase 1 possuem implementação e evidências em PHASE_1_REPORT.md; build macOS permanece pendente. Requisitos de fases posteriores continuam propostos, sem validação funcional.
 

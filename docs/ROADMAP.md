@@ -1,6 +1,6 @@
 # Roadmap, MVP e mudanças propostas
 
-Somente fase 0 executada. Nenhuma aprovação para fase 1 implícita no planejamento. “Dependência” abaixo é técnica; concluir uma fase não autoriza a próxima.
+Fase 0 concluída e Fase 1 autorizada expressamente em 10/12/2026. As duas mudanças de fundação/identidade estão implementadas em validação; a Fase 2 continua sem autorização. “Dependência” abaixo é técnica; concluir uma fase não autoriza a próxima.
 
 ## Mudanças incrementais candidatas
 
