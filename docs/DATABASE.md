@@ -1,5 +1,13 @@
 # Modelo de dados proposto
 
+## Catálogo local do incremento 2b
+
+`LocalCatalog` implementa SQLite schema versão 2, com um diretório privado por UUID de conta e identificador de instalação persistido. Tabelas: `catalog_identity`, `roots`, `assets`, `asset_locations`, `imports`, `import_items`, `import_directories`, `thumbnails`, `metadata_outbox` e `photo_bindings`. A migração aditiva de versão 1 para 2 acrescenta fila de diretórios, contador de descoberta e código de erro da importação. Chaves e checks limitam estados e formatos; foreign keys ficam habilitadas, journal WAL e synchronous FULL. Um lock de processo impede dois escritores do mesmo perfil.
+
+O diretório recebe modo 0700 em POSIX ou ACL herdável apenas do proprietário em Windows; caminhos com links/reparse detectáveis pelo provider são recusados. Esse controle de diretório privado não substitui o adaptador de abertura segura de origens. Não há token ou senha no catálogo. No reinício, concessões são revogadas e itens em leitura/descoberta tornam-se interrompidos. Schema futuro é recusado sem recriar dados; identidade de conta divergente também é recusada.
+
+Verificado em Windows com SQLite nativo: transação/rollback, persistência, isolamento A/B, bloqueio de escritor duplicado, rejeição de catálogo de outra conta e de schema futuro. Comando: `.\mvnw.cmd -B -ntp -pl local-worker -am test` (12 testes do motor e 3 de catálogo aprovados em 11/12/2026). O catálogo ainda não está exposto ao aplicativo enquanto a integração do worker não estiver concluída.
+
 Status: modelo lógico alvo. A Fase 1 implementou somente app.photographer_profiles, app.user_settings e app.audit_logs, com migração Supabase testada localmente; demais entidades continuam futuras. IDs UUID e timestamps UTC; relações exigem propriedade consistente. Binários não ficam no PostgreSQL.
 
 ## Entidade-relacionamento

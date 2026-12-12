@@ -1,6 +1,34 @@
 # Worker e arquivos locais
 
+## Abertura segura no incremento 2b
+
+`SourceGrants` mantém concessões apenas na instância: arquivo autoriza exatamente o arquivo, pasta autoriza descendentes. IDs não são recuperados como concessões após reinício. Recusa traversal, UNC, device paths, ADS e nomes reservados Windows. O adaptador Windows usa `CreateFileW` sem seguir reparse points, abre/pina os componentes do caminho, confere o caminho final por handle e a identidade de volume/arquivo; compartilhamento apenas para leitura impede escrita/rename concorrente enquanto o handle está aberto. Não há fallback para mera comparação de prefixos ou `normalize()`.
+
+O adaptador Darwin 64-bit usa `openat` por componente com `O_NOFOLLOW`, descritores de diretório e identidade de `fstat`. A ABI foi conferida com [os headers Darwin](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/stat.h); execução macOS permanece pendente de host real. Plataformas sem adaptador são recusadas. JNA 5.19.1 fornece os bindings; flags nativas não são parâmetros do protocolo.
+
+Em Windows, `SourceGrantsTest` verificou seleção de arquivo sem vizinho, revogação, traversal, raiz substituída e junction real apontando para fora, sem falhas ou skips. Esses testes não representam smoke do aplicativo ou acesso a um volume removível físico.
+
+`SourceSnapshot` copia por handle para temporário privado, calcula SHA-256 durante a cópia e mantém o handle de origem até a confirmação. Confere tamanho e identidade antes/depois, respeita revogação e descarta temporários ao encerrar. `AssetLinks` só adiciona localização alternativa após igualdade de hash integral, sem substituir o asset em caso de divergência. Testes Windows verificaram cópia idêntica, conteúdo diferente, limite de tamanho, revogação e impossibilidade de escrever no original enquanto o snapshot está ativo. Em Darwin a identidade é revalidada pelo descritor; execução nativa macOS segue pendente.
+
+`IngestionRecords` confirma asset, localização autorizada, item e outbox na mesma transação SQLite, após validar hash/identidade e preparar miniatura. Duplicatas ficam visíveis e pendentes de confirmação canônica, mas outra localização só é adicionada pela ação explícita de vincular. O cache `ThumbnailCache` tem quota padrão de 1 GiB, remove miniaturas regeneráveis por uso e limpa temporários/órfãos; nomes são gerados internamente, sem caminhos livres. Falha de preparação/commit não cria resultado válido parcial. Miniaturas substituídas são removidas, e falha/eviction não remove assets ou outbox.
+
+Verificação Windows em 11/12/2026: `.\mvnw.cmd -B -ntp -pl local-worker -am test`, 12 testes do motor e 13 do worker aprovados, sem skips. Inclui rollback, limite de cache que simula indisponibilidade de espaço, temporários órfãos, duplicatas sem vínculo automático e pendência persistente após reinício. Disco físico cheio e execução macOS ainda exigem smoke correspondente.
+
 ## Fluxo desktop proposto
+
+### Protocolo IPC implementado em 2b
+
+`java -jar local-worker/target/local-worker-0.1.0-SNAPSHOT.jar --ipc` usa stdin/stdout privados, sem porta de rede. O processo inicia sem credenciais; `--version` continua disponível. Cada mensagem é JSON em uma linha UTF-8, limitada a 1 MiB antes do parse, profundidade máxima 16, campos fechados e IDs UUID canônicos. Duplicação de chaves e tokens JSON extras são recusados. stderr contém apenas códigos seguros.
+
+Primeiro frame: `protocolVersion: 1`, `requestId`, `type: "handshake"`, `ownerId`, `nonce` UUID e `secret` aleatório de 256 bits em 64 caracteres hexadecimais. A resposta devolve nonce, ownerId e `instanceId`, sem devolver o segredo. Nos frames seguintes são obrigatórios `protocolVersion`, `requestId`, `type`, `ownerId`, `instanceId`, `secret` e `payload` objeto. A instância expira após oito horas; reinício exige novo segredo, instância e concessões. O segredo e os caminhos selecionados passam somente pelo pipe, nunca por argumentos ou ambiente.
+
+Operações básicas: `capabilities` com payload vazio; `registerSelection` com `path` selecionado localmente retorna apenas grantId/kind; `revokeSelection` com grantId; `close` com payload vazio revoga a sessão e fecha catálogo. Comandos arbitrários são recusados. A seleção é a única operação que recebe caminho de origem; os demais contratos usam identificadores. Exemplos concretos de handshake, operação, segredo incorreto e instância anterior são executados por `WorkerProtocolTest` com subprocessos reais; expiração usa clock controlado, sem espera de oito horas.
+
+Respostas têm `protocolVersion`, `requestId`, `instanceId`, `ok` e `result` ou `error`. Código e payload nunca incorporam a mensagem interna de erro do decoder/SQLite ou caminho privado. Fim do pipe fecha a sessão. Esses testes verificam protocolo e isolamento de credencial; a orquestração de importação é validada separadamente.
+
+`Discovery` persiste a fila de diretórios em SQLite e percorre entradas uma a uma, com diretório aberto por handle/descritor validado, sem seguir links. O total durante descoberta é parcial. Limites: 100 mil entradas por importação, seleção inicial de até 256 concessões e profundidade de 64 níveis; alcançar quota registra `IMPORT_LIMIT`, sem fingir descoberta completa do disco. Não há uma lista de milhares de caminhos em memória. `ImportQueries` usa cursor de sequência e páginas de 1–100 resultados (padrão do cliente 30), sem devolver caminhos.
+
+Testes Windows: mil arquivos enumerados e paginados, quota reduzida para testar o limite, estado parcial durante enumeração e pasta negada por ACL real. Junto aos testes anteriores, 12 testes de motor e 20 de worker passaram. Esses testes verificam a fila e os limites de alocação por estrutura; medições de RSS e responsividade do aplicativo ficam no smoke integrado.
 
 1. Flutter inicia worker assinado/empacotado com JRE 21 e verifica protocolo/versão.
 2. Bootstrap por canal privado herdado do processo ou arquivo de handshake com ACL somente do usuário entrega nonce e token efêmero; não usar token fixo no bundle nem expor em argumentos/logs.

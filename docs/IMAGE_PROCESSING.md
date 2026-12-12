@@ -1,5 +1,19 @@
 # Pipeline fotográfico
 
+## Corpus de importação do incremento 2b
+
+O corpus reproduzível em `image-engine/src/test/java/studio/photoai/engine/IngestionCorpus.java` usa padrões originais CC0, gerados por escritores do JDK. `mvnw.cmd -B -ntp -pl image-engine test` gera 22 entradas e manifesto em `image-engine/target/ingestion-corpus`. A matriz cobre JPEG RGB/grayscale baseline/progressive de 8 bits, PNG RGB/RGBA/grayscale de 8/16 bits e TIFF RGB/grayscale de 8/16 bits sem compressão/LZW/Deflate. O teste de corpus confere dimensões, bandas, profundidade e número de páginas.
+
+O corpus não anuncia aceitação do importador antes dos testes do motor. Variantes CMYK/YCCK, TIFF multipágina/float, compressões fora da matriz, RAW e WEBP permanecem recusadas pelo contrato do incremento; suporte não decorre da descoberta automática de plugins.
+
+`RasterInspector` agora valida assinatura/extensão, tamanho (256 MiB), dimensões (32.768 por eixo), pixels (64 milhões), CRC dos chunks PNG, marcadores de quadro JPEG e matriz TIFF antes de completar a decodificação. Emite códigos seguros por arquivo, sem caminho ou mensagem interna do decoder. O corpus é aceito pelo motor; os testes incluem truncamento, CRC, extensão enganosa, limites, JPEG de quatro componentes (CMYK/YCCK), TIFF multipágina/float e compressão PackBits recusada. O limite de tempo e isolamento por processo pertencem à orquestração do worker, ainda não comprovada por esses testes.
+
+`PhotoIngestor` retorna SHA-256, dimensões/profundidade originais, EXIF tipado e miniatura PNG de até 512 pixels. Orientações 1–8 incluem espelhamentos. Campos ausentes permanecem nulos; data EXIF sem fuso fica como data/hora local, com offset separado quando fornecido. GPS, MakerNotes e EXIF bruto não fazem parte do resultado. Metadados ilegíveis produzem aviso; pixels inválidos não são confirmados.
+
+Perfis ICC embutidos são extraídos e validados com limite de 1 MiB antes da decodificação; perfil malformado é erro `INVALID_PROFILE`. Ausência de ICC usa sRGB explícito e aviso `ASSUMED_SRGB` (grayscale replicado em RGB). A miniatura interpola amostras no espaço de origem e converte explicitamente para sRGB; preserva alpha e não regrava o original. Os testes usam perfis RGB lineares em JPEG/PNG/TIFF e conferem a transformação de cinza 128 para aproximadamente 188 em sRGB, incluindo PNG com alpha.
+
+Validação local em 11/12/2026: `.\mvnw.cmd -B -ntp -pl image-engine test` aprovado, 12 testes, sem falhas ou skips. Inclui corpus gerado, oito orientações, EXIF parcial/data sem fuso, perfis válidos/ausentes/malformados, preservação dos originais e limites. Não representa smoke do aplicativo nem validação macOS.
+
 Status: design; operadores não implementados. Entradas iniciais JPEG/PNG/TIFF. RAW só após validar decoder/câmera, demosaicing, black/white levels e perfil de cor.
 
 ## Grafo lógico versionado

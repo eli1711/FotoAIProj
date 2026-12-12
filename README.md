@@ -1,9 +1,9 @@
-# PhotoAI Studio
+1# PhotoAI Studio
 
 Plataforma planejada de edição fotográfica não destrutiva, processamento em lotes e exportação local, com IA opcional e controle do fotógrafo. Nome provisório configurável.
 
 **Estado atual: Fase 1 autorizada e implementada em validação.** Backend Java, cliente Flutter de conta/perfil, migração privada Supabase e bootstrap do worker estão disponíveis. Processamento fotográfico e Fase 2 ainda não foram iniciados.
-
+1
 ## Executar a Fase 1
 
 Consulte [instruções e testes locais](docs/PHASE_1.md), [dependências fixadas](docs/DEPENDENCIES.md) e [resultados e pendências da Fase 1](docs/PHASE_1_REPORT.md). O smoke local exercita Supabase Auth/PostgreSQL, API Spring e repositório Dart reais, sem serviço remoto ou imagens.
